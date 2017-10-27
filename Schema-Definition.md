@@ -2,7 +2,7 @@
 
 The GraphQL schemas used by CaaS are created from YAML definition files.
 Each file describes a GraphQL interface or object type with its inheritance and fields.
-It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema%20Generator.md)).
+It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema-Generator)).
  
 
 ## Interface Types
@@ -120,7 +120,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
   typeName: String
 ```
 
-See [Richtext](Richtext.md) for processing CoreMedia richtext properties. 
+See [Richtext](Richtext) for processing CoreMedia richtext properties. 
 
 
 ### Settings
