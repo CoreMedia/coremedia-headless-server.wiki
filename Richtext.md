@@ -1,7 +1,7 @@
 # Richtext
 
 Delivering CoreMedia Richtext properties as JSON attributes requires a transformation of the markup into a plain string.
-This is handled by a configurable set of *Richtext Transformers* per [*Processing Definition*](Processing%20Definitions.md).
+This is handled by a configurable set of *Richtext Transformers* per [*Processing Definition*](Processing-Definitions).
 Each transformer can handle a specific transformation aspect, e.g.
 
   * Generate a text only teaser from the first paragraph of a richtext property.
