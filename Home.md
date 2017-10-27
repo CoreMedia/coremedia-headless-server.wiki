@@ -9,10 +9,10 @@ CoreMedia CaaS is the framework which allows you to access your CoreMedia conten
 ## Steps
 
 ### Step 1: Create processing definitions
-[*Processing Definitions*](Processing%20Definitions.md) configure the response for specific types of content.
+[*Processing Definitions*](Processing-Definitions.md) configure the response for specific types of content.
 
 The first step in making a Processing Definition is to define a *schema*, which is a map from the content properties in the repository scheme to the attributes that you would like to extract.
-These can be defined statically following the [*Schema Definition*](Schema%20Definition.md) or can be generated automatically using the [*Schema Generator*](Schema%20Generator.md). 
+These can be defined statically following the [*Schema Definition*](Schema-Definition.md) or can be generated automatically using the [*Schema Generator*](Schema-Generator.md). 
 
 Then you define a set of [*Queries*](Queries.md) via GraphQL which will be matched against the *schema*. 
 These queries will form the requests that you will use on the client-side to extract the content from the repository. 
