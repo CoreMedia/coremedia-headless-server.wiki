@@ -2,11 +2,11 @@
 
 A *Processing Definition* wraps a specific configuration of the service. It consists of
 
- * A CaaS schema definition for the CoreMedia document type model either handcrafted or as input configuration for the [*Schema Generator*](Schema%20Generator.md).
+ * A CaaS schema definition for the CoreMedia document type model either handcrafted or as input configuration for the [*Schema Generator*](Schema-Generator).
    The schema definition is translated to a GraphQL schema by the Spring-Boot application.
- * A set of GraphQL queries executed on the defined schema and backed by the UAPI content objects and services (see [*Queries*](Queries.md)).
- * A mapping for the provided [*Link Builders*](Link%20Building.md).
- * A configuration for transforming CoreMedia Richtext (see [*Richtext*](Richtext.md)).
+ * A set of GraphQL queries executed on the defined schema and backed by the UAPI content objects and services (see [*Queries*](Queries)).
+ * A mapping for the provided [*Link Builders*](Link-Building).
+ * A configuration for transforming CoreMedia Richtext (see [*Richtext*](Richtext)).
 
 *Processing Definition* layout with schema:
 
@@ -30,7 +30,7 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
     └── ...
 ```
 
-*Processing Definition* layout with configuration for the [*Schema Generator*](Schema%20Generator.md):
+*Processing Definition* layout with configuration for the [*Schema Generator*](Schema-Generator):
 
 ```
 .
