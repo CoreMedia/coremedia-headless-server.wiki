@@ -30,7 +30,7 @@ A generic [*Richtext Transformation API*](Richtext) has been defined for this wh
 ### Step 2: Start the headless server
 
 Once your processing definitions have been created, you can build the server and start it, either by Spring Boot or as a Tomcat webapp. 
-See the headless server [*README*](../README) for details. 
+See the headless server [*README*](../blob/master/README.md) for details. 
 
 
 ### Step 3: Write the frontend client 
