@@ -19,7 +19,7 @@ content objects to JSON response.
 
 There are two types of content properties which require special attention: links and richtext. 
 
-Generating links is always tied to the client applications and use cases so there is only a simple sample implementation of a link builder. See [*Link Building*](Link-Building.md) for implementing
+Generating links is always tied to the client applications and use cases so there is only a simple sample implementation of a link builder. See [*Link Building*](Link-Building) for implementing
 custom link builders and adding them to a *Processing Definition*.
 
 Richtext in CoreMedia has a complicated structure and the richtext markup must be transformed to plain string form in order to be delivered as usable JSON. 
