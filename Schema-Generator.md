@@ -76,9 +76,9 @@ customFields:
   * **`dataFetcher`**: The data fetcher/field class name.
   * **`nonNull`**: Optional constraint for the returned value.
 
-See [*Schema Definition*](Schema%20Definition.md) for additional information on fields.
+See [*Schema Definition*](Schema-Definition) for additional information on fields.
 
 
 ### Static files
 
-The files are added as is to the generated schema files. See [*Schema Definition*](Schema%20Definition.md) for the required syntax.
+The files are added as is to the generated schema files. See [*Schema Definition*](Schema-Definition) for the required syntax.
