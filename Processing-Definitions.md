@@ -113,6 +113,6 @@ public Map<String, CaasProcessingDefinition> loadStaticDefinitions(ContentReposi
 
 Use a document type with a blob property named `data`, e.g. CMDownload if you don't have a custom type for resources, create a new document of that type, upload the JAR and link the document to the `localSettings` of a site.
 
-![site configuration](img/pd_settings_config.png "Dynamic Configuration")
+![site configuration](images/pd_settings_config.png "Dynamic Configuration")
 
 Multiple definitions can be uploaded per site, so the service can be customized per client application.
