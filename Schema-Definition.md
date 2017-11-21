@@ -357,7 +357,7 @@ Example fetching the view type name from a CMLinkable:
 
 The special path expression `this` refers to the current object. It's used e.g. for generating links:
  
-```
+```yaml
 - !Uri
   name: link
   sourceName: this
