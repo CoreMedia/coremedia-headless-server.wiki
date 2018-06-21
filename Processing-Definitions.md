@@ -2,6 +2,7 @@
 
 A *Processing Definition* wraps a specific configuration of the service. It consists of
 
+ * An empty marker file *definition.yml*.
  * A CaaS schema definition for the CoreMedia document type model either handcrafted or as input configuration for the [*Schema Generator*](Schema-Generator).
    The schema definition is translated to a GraphQL schema by the Spring-Boot application.
  * A set of GraphQL queries executed on the defined schema and backed by the UAPI content objects and services (see [*Queries*](Queries)).
@@ -12,18 +13,23 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 
 ```
 .
+├── definition.yml
+|
 ├── link
 |   └── link.yml
+|
 ├── query
 |   ├── article.graphql
 |   ├── navigation.graphql
 |   └── ...
+|
 ├── richtext
 |   ├── include
 |   |   └── ...
 |   ├── detail.yml
 |   ├── teaser.yml
 |   └── ...
+|
 └── schema
     ├── CMArticle.yml
     ├── CMArticleImpl.yml
@@ -34,6 +40,8 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 
 ```
 .
+├── definition.yml
+|
 ├── config
 |   ├── types
 |   |   ├── customizers
@@ -41,12 +49,15 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 |   |   └── static
 |   |       └── ...
 |   └── schema.yml
+|
 ├── link
 |   └── link.yml
+|
 ├── query
 |   ├── article.graphql
 |   ├── navigation.graphql
 |   └── ...
+|
 └── richtext
     ├── include
     |   └── ...
@@ -60,7 +71,7 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 
 A static configuration is added to the Spring-Boot application at build time and loaded upon application start from the classpath.
 
-Add the Maven dependency plugin to the pom.xml of the headless-serve-app module and configure the *Processing Definitions* to be added to the application.
+Add the Maven dependency plugin to the pom.xml of the headless-server-app module and configure the *Processing Definitions* to be added to the application.
 See the following example for adding the supplied sample definition. 
 
 ```xml
@@ -83,7 +94,7 @@ See the following example for adding the supplied sample definition.
             <type>jar</type>
             <overWrite>true</overWrite>
             <excludes>META-INF/**</excludes>
-            <outputDirectory>${project.build.directory}/classes/pd/sample</outputDirectory>
+            <outputDirectory>${project.build.directory}/classes/pd/static/default</outputDirectory>
           </artifactItem>
         </artifactItems>
       </configuration>
@@ -92,19 +103,8 @@ See the following example for adding the supplied sample definition.
 </plugin>
 ```
 
-Add the configuration to the Spring `staticProcessingDefinitions` bean in `com.coremedia.caas.StaticProcessingDefinitionConfig`:
-
-```java
-@Bean
-@Qualifier("staticProcessingDefinitions")
-public Map<String, CaasProcessingDefinition> loadStaticDefinitions(ContentRepository contentRepository, ApplicationContext applicationContext) throws IOException, InvalidTypeDefinition {
-  ClasspathConfigResourceLoader sampleResourceLoader = new ClasspathConfigResourceLoader("pd/sample/");
-  return ImmutableMap.of(
-          "default", new CaasProcessingDefinitionLoader("default", sampleResourceLoader, contentRepository, applicationContext).load(),
-          "fallback", minimalProcessingDefinition
-  );
-}
-```
+All configurations below `/pd/static/` are detected automaticlly based on their marker file `definitions.yml`. A configuration's name is defined by the name of it's output directory - `default` in this
+example.
 
 
 ## Dynamic Configuration
@@ -113,6 +113,6 @@ public Map<String, CaasProcessingDefinition> loadStaticDefinitions(ContentReposi
 
 Use a document type with a blob property named `data`, e.g. CMDownload if you don't have a custom type for resources, create a new document of that type, upload the JAR and link the document to the `localSettings` of a site.
 
-![site configuration](images/pd_settings_config.png "Dynamic Configuration")
+![site configuration](images/site_settings_definitions.png "Dynamic Configuration")
 
 Multiple definitions can be uploaded per site, so the service can be customized per client application.

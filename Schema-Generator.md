@@ -8,17 +8,19 @@ Use the *Schema Generator* application to create CaaS schema definition files fr
 The generator configuration consists of the following files and directories:
   * **`schema.yml`**: Defines the content types to include in the schema.
   * **`customizers`**: Contains customizations to generated interface and object types. These can include additional or redefined fields or properties to ignore.
-  * **`static`**: Custom schema definition files added to the generated schema, e.g. for beans returned by services like the page grid
+  * **`static`**: Custom schema definition files added to the generated schema, e.g. for beans returned by services like the page grid.
 
 See the following listing from the sample configuration:
 
 ```
 .
 ├── schema.yml
+|
 ├── customizers
 |   ├── Content_.yml
 |   └── CMLinkable.yml
 |   └── ...
+|
 ├── static
 |   ├── PageGrid.yml
 |   └── PageGridPlacement.yml

@@ -23,7 +23,7 @@ name: CMLocalized
 parents:
   - CMObject
 fields:
-  - !Property
+  - !ContentProperty
     name: languageId
     sourceName: (locale)
     typeName: String
@@ -59,7 +59,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 
 ### Bean Property
 
-**Type Descriptor**: `!Builtin`
+**Type Descriptor**: `!Property`
 
 **Properties**:
 
@@ -71,7 +71,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 **Example**:
 
 ```yaml
-- !Builtin
+- !Property
   name: _name
   sourceName: name
   typeName: String
@@ -81,7 +81,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 
 ### Content Property
 
-**Type Descriptor**: `!Property`
+**Type Descriptor**: `!ContentProperty`
 
 **Properties**:
 
@@ -93,7 +93,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 **Example**:
 
 ```yaml
-- !Property
+- !ContentProperty
   name: title
   sourceName: (title)
   typeName: String
@@ -123,35 +123,24 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 See [Richtext](Richtext) for processing CoreMedia richtext properties. 
 
 
-### Settings
+### Setting
 
-**Type Descriptor**: `!Settings`
+**Type Descriptor**: `!Setting`
 
 **Properties**:
 
-  * **`name`**: Set to `settings`.
+  * **`name`**: The field's name.
+  * **`sourceName`**: Nested path within the merged local/linked settings of a content source. Path segments are separated by slash '/'.
+  * **`typeName`**: The returned value's type.
+  * **`defaultValue`**: An optinal default value if the setting isn't defined or `null`.
 
 **Example**:
 
 ```yaml
-- !Settings
-  name: settings
-```
-
-The settings field enables limited access to the local settings struct. It isn't directly accessible as an field, instead
-it adds the following 4 field for flat typed access:
-
-  * `booleanSetting(key, default)`
-  * `integerSetting(key, default)`
-  * `linkSetting(key)`
-  * `stringSetting(key, default)`
-
-The return type of a link setting is currently fixed to `CMObject`.
-  
-Use aliases in your GraphQL queries to access the settings:
-
-```
-cmsNavigationEnabled: booleanSetting(key: "cms.navigation.enabled", default: false)
+  - !Setting
+    name: price
+    sourceName: /price
+    typeName: Float
 ```
 
 
@@ -184,16 +173,19 @@ cmsNavigationEnabled: booleanSetting(key: "cms.navigation.enabled", default: fal
 
   * **`name`**: The field's name.
   * **`sourceName`**: Path expression to the content's grid property.
+  * **`typeName`**: The type name of the static grid model. 
+  * **`nonNull`**: Optional constraint for the returned value.
 
 **Example**:
 
 ```yaml
 - !PageGrid
   name: grid
-  sourceName: (placement)
+  sourceName: placement
+  typeName: PageGrid
 ```
 
-See the `PageGrid` and `PageGridPlacement`types in the sample schema for the returned object types.
+See the `PageGrid` and `PageGridPlacement` types in the sample schema for the returned object types.
 
 
 ### Link
@@ -203,7 +195,7 @@ See the `PageGrid` and `PageGridPlacement`types in the sample schema for the ret
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the link list property value from the source object. The first element (if any) from the list ist returned.
+  * **`sourceName`**: Path expression for retrieving the link list property value from the source object. The first element (if any) from the list ist returned.
   * **`typeName`**: The returned value's interface/object type.
   * **`nonNull`**: Optional constraint for the returned value.
 
@@ -238,6 +230,30 @@ See the `PageGrid` and `PageGridPlacement`types in the sample schema for the ret
 ```
 
 
+### Struct
+
+**Type Descriptor**: `!Struct`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for the retrieving the struct value from the source object.
+  * **`typeName`**: The type name of the static object model that applies to the struct value.
+  * **`nonNull`**: Optional constraint for the returned value.
+
+**Example**:
+
+```yaml
+- !Struct
+  name: timeLine
+  sourceName: (timeLine)
+  typeName: TimeLine
+```
+
+A `Struct` is converted into a nested map and a static object type must be defined for accessing the map values.
+See the `TimeLine` and `TimeLineEntry` types in the sample schema for the returned object types.
+
+
 ### Metadata
 
 **Type Descriptor**: `!Meta`
@@ -263,44 +279,33 @@ A metadata field returns internal schema information. Valid field names are:
 ```
 
 
-### Context
+### Navigation
 
-**Type Descriptor**: `!Context`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`typeName`**: The interface type of the document model base context objects, e.g. `CMNavigation`.
-
-Returns an object's context as determined by the `ContextStrategy`.
-
-**Example**:
-
-```yaml
-- !Context
-  name: context
-  typeName: CMNavigation
-```
-
-
-### Navigation Path
-
-**Type Descriptor**: `!NavigationPath`
+**Type Descriptor**: `!Navigation`
 
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`typeName`**: The list interface type of the document model base navigation objects, e.g. `List:CMNavigation`.
-
-Returns an object's navigation path from the site's root navigation node as determined by the `ContextStrategy` and `TreeRelation`.
+  * **`sourceName`**: Name of the property to retrieve from the navigation model.
+  * **`typeName`**: The returned value's interface/object type.
+  * **`nonNull`**: Optional constraint for the returned value.
 
 **Example**:
 
 ```yaml
-- !NavigationPath
-  name: navigationPath
-  typeName: List:CMNavigation
+- !Navigation
+  name: children
+  sourceName: children
+  typeName: List:CMLinkable
 ```
+
+The following properties can be retrieved from a content navigation model:
+
+  * **`hidden`**: True if the content object should be hidden in the navigation tree.
+  * **`hiddenInSitemap`**: `True` if the content object should be hidden in the sitemap.
+  * **`context`**: The context of the content object, determined by a context strategy.
+  * **`children`**: The children of the content object.
+  * **`pathToRoot`**: The navigation path from the root to the content object.
 
 
 ## Types

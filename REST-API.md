@@ -75,6 +75,20 @@ Applies the GraphQL query with the name `queryName` and view `viewName` to the r
 Responsive image settings must be sorted ascending by resolution (per ratio) for proper selection of `minWidth` and `maxWidth`. 
 
 
+## Accessing The Image Transformation Map
+
+```
+/caas/v1/{tenantId}/sites/{siteId}/media/image/variants
+```
+
+**Path parameters:**
+
+| Name | Type | Value | Comment |
+|------|------|-------|---------|
+| tenantId     | String  | Identifies a set of sites belonging to a specific tenant | The tenant ID is configured in the local settings of a site document. |
+| siteId       | String  | Identifies a specific site from the set of tenant sites | The ID property of the site document. |
+
+
 ## Examples
 
 If you imported the sample data for the React fragment client, try these URLs: 

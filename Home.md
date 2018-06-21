@@ -26,13 +26,48 @@ Richtext in CoreMedia has a complicated structure and the richtext markup must b
 A generic [*Richtext Transformation API*](Richtext) has been defined for this which may be used or extended as needed. 
 
 
-### Step 2: Start the headless server
+### Step 2: Configure your site for use with the headless server
+
+1. Log in to CoreMedia Studio and open the *Site Indicator* document of the site
+
+2. Note the *ID* property on the content tab.
+   The value will be used for the `{siteId}` placeholder in the REST URLs
+
+3. Go to the system tab end expand the *Local Settings* property box.
+   
+   1. Add a *String* property wíth the tenant identifier to the settings.   
+      Use only lowercase alphanumerical characters for it's value. This value will be used for the `{tenantId}` placeholder in the REST URLs.
+      
+      ![site configuration](images/site_settings_tenant.png "Set Tenant Identifier")
+
+   2. Add a *Struct* property `caasClients`.   
+      Below that add a *Struct* for every client you need to support with a different *Processing Definition*. The client identifiers are UUIDs. If you don't need to distinguish your clients you must still
+      add one mapping with the empty UUID:
+      
+      ![site configuration](images/site_settings_clients.png "Register Clients")
+      
+      Clients must pass their identification as request header field `CoreMedia-ClientId`.
+
+   3. (Optional) Register *Processing Definitions*.
+   
+      ![site configuration](images/site_settings_definitions.png "Register Processing-Definitions")
+
+      See [*Processing-Definitions*](Processing-Definitions).
+
+   4. (Optional) Register alias names for special content.
+     
+      ![site configuration](images/site_settings_mappings.png "Register Alias Names")
+
+      Alias names can be used instead of numerical content IDs in the REST URLs.
+    
+    
+### Step 3: Start the headless server
 
 Once your processing definitions have been created and added to Maven build or CoreMedia repository, you can build the server and start it, either by Spring Boot or as a Tomcat webapp. 
 See the headless server [*README*](../blob/master/README.md) for details. 
 
 
-### Step 3: Write the client 
+### Step 4: Write the client 
 
 Use your favorite client side language and framework to connect to the headless server. Fetch the CoreMedia content as JSON and generate the output you require for your application.
 For an example take a look at the [*React-Fragments*](https://github.com/CoreMedia/coremedia-headless-client-react) repository.
