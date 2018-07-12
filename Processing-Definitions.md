@@ -2,11 +2,10 @@
 
 A *Processing Definition* wraps a specific configuration of the service. It consists of
 
- * An empty marker file *definition.yml*.
+ * The base *definition.yml*.
  * A CaaS schema definition for the CoreMedia document type model either handcrafted or as input configuration for the [*Schema Generator*](Schema-Generator).
    The schema definition is translated to a GraphQL schema by the Spring-Boot application.
  * A set of GraphQL queries executed on the defined schema and backed by the UAPI content objects and services (see [*Queries*](Queries)).
- * A mapping for the provided [*Link Builders*](Link-Building).
  * A configuration for transforming CoreMedia Richtext (see [*Richtext*](Richtext)).
 
 *Processing Definition* layout with schema:
@@ -14,9 +13,6 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 ```
 .
 ├── definition.yml
-|
-├── link
-|   └── link.yml
 |
 ├── query
 |   ├── article.graphql
@@ -50,9 +46,6 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
 |   |       └── ...
 |   └── schema.yml
 |
-├── link
-|   └── link.yml
-|
 ├── query
 |   ├── article.graphql
 |   ├── navigation.graphql
@@ -64,6 +57,17 @@ A *Processing Definition* wraps a specific configuration of the service. It cons
     ├── detail.yml
     ├── teaser.yml
     └── ...
+```
+
+
+## The base definition
+
+The base definition files contains the mapping definition for the [*Link Builders*](Link-Building) and an optional description.
+
+```yml
+description: "The sample schema used by the CaaS React fragments"
+linkBuilders:
+  default: !LinkBuilder "simpleLinkBuilder"
 ```
 
 
