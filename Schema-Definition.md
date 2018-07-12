@@ -57,6 +57,28 @@ interfaces:
 Fields are split into generic accessors to (scalar) UAPI content properties and methods and specialized accessors for complex types, i.e. richtext or link lists, or services.
 
 
+### Constant
+
+**Type Descriptor**: `!Constant`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`value`**: The Spring bean's name.
+  * **`typeName`**: The returned value's type.
+
+**Example**:
+
+```yaml
+- !Constant
+  name: tag
+  value: ROOT
+  typeName: String
+```
+
+A field with a constant scalar value.
+
+
 ### Bean Property
 
 **Type Descriptor**: `!Property`
@@ -67,6 +89,7 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
   * **`sourceName`**: Optional path expression for the retrieving the value from the source object. The field's name is used if this property is not set.
   * **`typeName`**: The returned value's type.
   * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
 
 **Example**:
 
@@ -87,8 +110,10 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 
   * **`name`**: The field's name.
   * **`sourceName`**: Path expression for the retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
   * **`typeName`**: The returned value's type.
   * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
 
 **Example**:
 
@@ -100,6 +125,32 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 ```
 
 
+### Blob
+
+**Type Descriptor**: `!Blob`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for the retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+- !Blob
+  name: data
+  sourceName: (data)
+```
+
+The GraphQL object type of a blob is fixed and contains the following attributes:
+
+  * **`contentType`**: The blob's MIME type.
+  * **`size`**: The blob's size in bytes. 
+
+
 ### Richtext
 
 **Type Descriptor**: `!Richtext`
@@ -108,8 +159,10 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 
   * **`name`**: The field's name.
   * **`sourceName`**: Path expression for the retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
   * **`typeName`**: For now must be set to `String`. 
   * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
 
 **Example**:
 
@@ -121,6 +174,99 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 ```
 
 See [Richtext](Richtext) for processing CoreMedia richtext properties. 
+
+
+### Link
+
+**Type Descriptor**: `!Link`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for retrieving the link list property value from the source object. The first element (if any) from the list ist returned.
+  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`typeName`**: The returned value's interface/object type.
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+- !Link
+  name: picture
+  sourceName: (pictures)
+  typeName: CMPicture
+```
+
+
+### Link list
+
+**Type Descriptor**: `!Linklist`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for the retrieving the link list property value from the source object.
+  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`typeName`**: The returned value's list type (the interface/object type prefixed with `List:`).
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+- !Linklist
+  name: pictures
+  sourceName: (pictures)
+  typeName: List:CMPicture
+```
+
+
+### Struct
+
+**Type Descriptor**: `!Struct`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for the retrieving the struct value from the source object.
+  * **`typeName`**: The type name of the static object model that applies to the struct value.
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+- !Struct
+  name: timeLine
+  sourceName: (timeLine)
+  typeName: TimeLine
+```
+
+A `Struct` is converted into a nested map and a static object type must be defined for accessing the map values.
+See the `TimeLine` and `TimeLineEntry` types in the sample schema for the returned object types.
+
+
+### URI Property
+
+**Type Descriptor**: `!Uri`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: Path expression for the retrieving the value from the source object.
+  * **`typeName`**: For now must be set to `String`. 
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+- !Uri
+  name: link
+  sourceName: this
+  typeName: String
+```
 
 
 ### Setting
@@ -141,27 +287,6 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
     name: price
     sourceName: /price
     typeName: Float
-```
-
-
-### URI Property
-
-**Type Descriptor**: `!Uri`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the value from the source object.
-  * **`typeName`**: For now must be set to `String`. 
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !Uri
-  name: link
-  sourceName: this
-  typeName: String
 ```
 
 
@@ -186,97 +311,6 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 ```
 
 See the `PageGrid` and `PageGridPlacement` types in the sample schema for the returned object types.
-
-
-### Link
-
-**Type Descriptor**: `!Link`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for retrieving the link list property value from the source object. The first element (if any) from the list ist returned.
-  * **`typeName`**: The returned value's interface/object type.
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !Link
-  name: picture
-  sourceName: (pictures)
-  typeName: CMPicture
-```
-
-
-### Link list
-
-**Type Descriptor**: `!Linklist`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the link list property value from the source object.
-  * **`typeName`**: The returned value's list type (the interface/object type prefixed with `List:`).
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !Linklist
-  name: pictures
-  sourceName: (pictures)
-  typeName: List:CMPicture
-```
-
-
-### Struct
-
-**Type Descriptor**: `!Struct`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the struct value from the source object.
-  * **`typeName`**: The type name of the static object model that applies to the struct value.
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !Struct
-  name: timeLine
-  sourceName: (timeLine)
-  typeName: TimeLine
-```
-
-A `Struct` is converted into a nested map and a static object type must be defined for accessing the map values.
-See the `TimeLine` and `TimeLineEntry` types in the sample schema for the returned object types.
-
-
-### Metadata
-
-**Type Descriptor**: `!Meta`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`typeName`**: Matching type for the selected field.
-  * **`nonNull`**: Optional constraint for the returned value.
-
-A metadata field returns internal schema information. Valid field names are:
-
-  * `__interfaces`: List of all the object's implemented interface types. Set `typeName` to `List:String`.
-  * `__baseinterface`: The object's primary interface, e.g. `CMLinkable` for object type `CMLinkableImpl`. Set `typeName` to `String`.
-
-**Example**:
-
-```yaml
-- !Meta
-  name: __baseinterface
-  typeName: String
-  nonNull: true
-```
 
 
 ### Navigation
@@ -306,6 +340,68 @@ The following properties can be retrieved from a content navigation model:
   * **`context`**: The context of the content object, determined by a context strategy.
   * **`children`**: The children of the content object.
   * **`pathToRoot`**: The navigation path from the root to the content object.
+
+
+### Bean
+
+**Type Descriptor**: `!Bean`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: The Spring bean's name.
+  * **`fallbackSources`**: Optional list of source names passed to the bean.
+  * **`typeName`**: The returned value's type.
+  * **`nonNull`**: Optional constraint for the returned value.
+
+**Example**:
+
+```yaml
+- !Bean
+  name: subject
+  sourceName: subjectBean
+  typeName: String
+```
+
+A bean field uses a generic data fetcher which delegates value retrieval to a named bean defined in the Spring context.
+
+The bean must be a subclass of `DataFetcherDelegateBean`:
+
+```java
+package com.coremedia.caas.schema.datafetcher.delegate;
+
+...
+
+public interface DataFetcherDelegateBean {
+
+  Object get(ContentProxy source, String sourceName, List<String> fallbackSourceNames, String typeName, DataFetchingEnvironment environment) throws Exception;
+}
+```
+
+
+### Metadata
+
+**Type Descriptor**: `!Meta`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`typeName`**: Matching type for the selected field.
+  * **`nonNull`**: Optional constraint for the returned value.
+
+A metadata field returns internal schema information. Valid field names are:
+
+  * `__interfaces`: List of all the object's implemented interface types. Set `typeName` to `List:String`.
+  * `__baseinterface`: The object's primary interface, e.g. `CMLinkable` for object type `CMLinkableImpl`. Set `typeName` to `String`.
+
+**Example**:
+
+```yaml
+- !Meta
+  name: __baseinterface
+  typeName: String
+  nonNull: true
+```
 
 
 ## Types
@@ -367,4 +463,24 @@ The special path expression `this` refers to the current object. It's used e.g. 
   name: link
   sourceName: this
   typeName: String
+```
+
+
+## Directives
+
+The schema supports the two directives `if` and `filter` which are the same as the ones applied to the [queries](Queries).
+Directives in the schema always take precedence over directives defined in the queries.
+
+**Example**:
+
+```yaml
+- !Struct
+  name: timeLine
+  sourceName: (timeLine)
+  typeName: TimeLine
+  directives:
+    - !Directive
+      name: if
+      arguments:
+        test: getLink('viewtype')?.getString('layout') == 'shoppable'
 ```
