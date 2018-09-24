@@ -50,7 +50,7 @@ A customizer YAML file allows you to modify the generated output for an interfac
  
   * **`name`**: The mandatory name of the customized interface or object type
   * **`excludedProperties`**: The names of content properties to exclude from the generated type's field list. 
-  * **`customFields`**: List of additional customized fields.
+  * **`customFields`**: List of additional customized fields, either a *Constant Field* or a *Custom Field*.
   
 
 Example from the sample schema:
@@ -67,20 +67,44 @@ customFields:
     dataFetcher: Uri
 ```
 
-#### Custom Fields
+#### Constant Field
+
+**Type Descriptor**: `!Constant`
+
+**Properties**:
+  * **`name`**: The name of the added or modified field.
+  * **`targetType`**: The type name of the returned value.
+  * **`value`**: A special SpEL expression defining the value. Expressions encapsulated with `#{<expr>}` are evaluated at schema loading time.
+                 Expressions encapsulated with `${<expr>}` are evaluated at runtime. If no value expression is given *null* is returned. 
+  * **`nonNull`**: Optional constraint for the returned value.
+
+#### Custom Field
 
 **Type Descriptor**: `!CustomField`
 
 **Properties**:
   * **`name`**: The name of the added or modified field.
   * **`targetType`**: The type name of the returned value.
-  * **`sourceName`**: A property/method name or a property path expression for retreiving the value.
+  * **`sourceName`**: A SpEL expression for retreiving the value.
+  * **`fallbackSourceNames`**: An optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
   * **`dataFetcher`**: The data fetcher/field class name.
   * **`nonNull`**: Optional constraint for the returned value.
 
-See [*Schema Definition*](Schema-Definition) for additional information on fields.
+**Example**
+
+```yaml
+  - !CustomField
+    name: teaserTitle
+    sourceName: "teaserTitle"
+    fallbackSourceNames:
+      - "title"
+    targetType: String
+    dataFetcher: ContentProperty
+```
+
+See [*Schema Definition*](Schema-Definition.md) for additional information on fields.
 
 
 ### Static files
 
-The files are added as is to the generated schema files. See [*Schema Definition*](Schema-Definition) for the required syntax.
+The files are added as is to the generated schema files. See [*Schema Definition*](Schema-Definition.md) for the required syntax.

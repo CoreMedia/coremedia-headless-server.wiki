@@ -2,7 +2,7 @@
 
 The GraphQL schemas used by CaaS are created from YAML definition files.
 Each file describes a GraphQL interface or object type with its inheritance and fields.
-It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema-Generator)).
+It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema-Generator.md)).
  
 
 ## Interface Types
@@ -54,7 +54,7 @@ interfaces:
 
 ## Fields
 
-Fields are split into generic accessors to (scalar) UAPI content properties and methods and specialized accessors for complex types, i.e. richtext or link lists, or services.
+Fields are split into generic accessors to (scalar) UAPI content properties and methods and specialized accessors for more complex types, i.e. richtext or link lists.
 
 
 ### Constant
@@ -64,15 +64,17 @@ Fields are split into generic accessors to (scalar) UAPI content properties and 
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`value`**: The Spring bean's name.
+  * **`value`**: A special SpEL expression defining the value. Expressions encapsulated with `#{<expr>}` are evaluated at schema loading time.
+                 Expressions encapsulated with `${<expr>}` are evaluated at runtime. If no value expression is given *null* is returned. 
   * **`typeName`**: The returned value's type.
+  * **`nonNull`**: Optional constraint for the returned value.
 
 **Example**:
 
 ```yaml
 - !Constant
   name: tag
-  value: ROOT
+  value: "#{'ROOT'}"
   typeName: String
 ```
 
@@ -86,7 +88,7 @@ A field with a constant scalar value.
 **Properties**:
 
   * **`name`**: The fields's name.
-  * **`sourceName`**: Optional path expression for the retrieving the value from the source object. The field's name is used if this property is not set.
+  * **`sourceName`**: Optional SpEL expression for retrieving the value from the source object. The field's name is used as expression value if this property is not set.
   * **`typeName`**: The returned value's type.
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
@@ -96,7 +98,7 @@ A field with a constant scalar value.
 ```yaml
 - !Property
   name: _name
-  sourceName: name
+  sourceName: "name"
   typeName: String
   nonNull: true
 ```
@@ -109,8 +111,8 @@ A field with a constant scalar value.
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the value from the source object.
-  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`sourceName`**: SpEL expression for retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
   * **`typeName`**: The returned value's type.
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
@@ -120,7 +122,7 @@ A field with a constant scalar value.
 ```yaml
 - !ContentProperty
   name: title
-  sourceName: (title)
+  sourceName: "title"
   typeName: String
 ```
 
@@ -132,8 +134,8 @@ A field with a constant scalar value.
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the value from the source object.
-  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`sourceName`**: SpEL expression for retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
 
@@ -142,7 +144,7 @@ A field with a constant scalar value.
 ```yaml
 - !Blob
   name: data
-  sourceName: (data)
+  sourceName: "data"
 ```
 
 The GraphQL object type of a blob is fixed and contains the following attributes:
@@ -158,9 +160,9 @@ The GraphQL object type of a blob is fixed and contains the following attributes
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the value from the source object.
-  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
-  * **`typeName`**: For now must be set to `String`. 
+  * **`sourceName`**: SpEL expression for retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
+  * **`typeName`**: Must be set to `String` or `RichtextTree` (see [*Richtext*](Richtext.md)). 
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
 
@@ -169,11 +171,11 @@ The GraphQL object type of a blob is fixed and contains the following attributes
 ```yaml
 - !Richtext
   name: detailText
-  sourceName: (detailText)
+  sourceName: "detailText"
   typeName: String
 ```
 
-See [Richtext](Richtext) for processing CoreMedia richtext properties. 
+See [Richtext](Richtext.md) for processing CoreMedia richtext properties. 
 
 
 ### Link
@@ -183,9 +185,9 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for retrieving the link list property value from the source object. The first element (if any) from the list ist returned.
-  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
-  * **`typeName`**: The returned value's interface/object type.
+  * **`sourceName`**: SpEL expression for retrieving the link list property value from the source object. The first element (if any) from the list that matches the field's type is returned.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
+  * **`typeName`**: The returned value's type.
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
 
@@ -194,20 +196,20 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 ```yaml
 - !Link
   name: picture
-  sourceName: (pictures)
+  sourceName: "pictures"
   typeName: CMPicture
 ```
 
 
-### Link list
+### Link List
 
 **Type Descriptor**: `!Linklist`
 
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the link list property value from the source object.
-  * **`fallbackSources`**: Optional list of path expressions for the retrieving the value if the default source yields an *empty* value.
+  * **`sourceName`**: SpEL expression for the retrieving the link list property value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
   * **`typeName`**: The returned value's list type (the interface/object type prefixed with `List:`).
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
@@ -217,8 +219,31 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 ```yaml
 - !Linklist
   name: pictures
-  sourceName: (pictures)
+  sourceName: "pictures"
   typeName: List:CMPicture
+```
+
+
+### Extended Link List
+
+**Type Descriptor**: `!ExtendedLinklist`
+
+**Properties**:
+
+  * **`name`**: The field's name.
+  * **`sourceName`**: SpEL expression for the retrieving the extended link list property value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
+  * **`typeName`**: The returned value's list type (the interface/object type prefixed with `List:`).
+  * **`nonNull`**: Optional constraint for the returned value.
+  * **`directives`**: Optional list of directives to apply.
+
+**Example**:
+
+```yaml
+  - !ExtendedLinklist
+    name: teaserTargets
+    sourceName: "targets?.links"
+    typeName: List:ExtendedTeaserTarget
 ```
 
 
@@ -229,7 +254,8 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the struct value from the source object.
+  * **`sourceName`**: SpEL expression for retrieving the struct value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
   * **`typeName`**: The type name of the static object model that applies to the struct value.
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
@@ -239,11 +265,11 @@ See [Richtext](Richtext) for processing CoreMedia richtext properties.
 ```yaml
 - !Struct
   name: timeLine
-  sourceName: (timeLine)
+  sourceName: "timeLine"
   typeName: TimeLine
 ```
 
-A `Struct` is converted into a nested map and a static object type must be defined for accessing the map values.
+If the return type of a *Struct Field* is a *Struct* itself, a static object type must be defined for accessing it's values.
 See the `TimeLine` and `TimeLineEntry` types in the sample schema for the returned object types.
 
 
@@ -254,8 +280,9 @@ See the `TimeLine` and `TimeLineEntry` types in the sample schema for the return
 **Properties**:
 
   * **`name`**: The field's name.
-  * **`sourceName`**: Path expression for the retrieving the value from the source object.
-  * **`typeName`**: For now must be set to `String`. 
+  * **`sourceName`**: SpEL expression for retrieving the value from the source object.
+  * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
+  * **`typeName`**: The returned value's type (a string if using the example *Link Builder*).
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
 
@@ -264,82 +291,9 @@ See the `TimeLine` and `TimeLineEntry` types in the sample schema for the return
 ```yaml
 - !Uri
   name: link
-  sourceName: this
+  sourceName: "this"
   typeName: String
 ```
-
-
-### Setting
-
-**Type Descriptor**: `!Setting`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Nested path within the merged local/linked settings of a content source. Path segments are separated by slash '/'.
-  * **`typeName`**: The returned value's type.
-  * **`defaultValue`**: An optinal default value if the setting isn't defined or `null`.
-
-**Example**:
-
-```yaml
-  - !Setting
-    name: price
-    sourceName: /price
-    typeName: Float
-```
-
-
-### Page Grid
-
-**Type Descriptor**: `!PageGrid`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Path expression to the content's grid property.
-  * **`typeName`**: The type name of the static grid model. 
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !PageGrid
-  name: grid
-  sourceName: placement
-  typeName: PageGrid
-```
-
-See the `PageGrid` and `PageGridPlacement` types in the sample schema for the returned object types.
-
-
-### Navigation
-
-**Type Descriptor**: `!Navigation`
-
-**Properties**:
-
-  * **`name`**: The field's name.
-  * **`sourceName`**: Name of the property to retrieve from the navigation model.
-  * **`typeName`**: The returned value's interface/object type.
-  * **`nonNull`**: Optional constraint for the returned value.
-
-**Example**:
-
-```yaml
-- !Navigation
-  name: children
-  sourceName: children
-  typeName: List:CMLinkable
-```
-
-The following properties can be retrieved from a content navigation model:
-
-  * **`hidden`**: True if the content object should be hidden in the navigation tree.
-  * **`hiddenInSitemap`**: `True` if the content object should be hidden in the sitemap.
-  * **`context`**: The context of the content object, determined by a context strategy.
-  * **`children`**: The children of the content object.
-  * **`pathToRoot`**: The navigation path from the root to the content object.
 
 
 ### Bean
@@ -359,7 +313,7 @@ The following properties can be retrieved from a content navigation model:
 ```yaml
 - !Bean
   name: subject
-  sourceName: subjectBean
+  sourceName: "subjectBean"
   typeName: String
 ```
 
@@ -370,7 +324,7 @@ The bean must be a subclass of `DataFetcherDelegateBean`:
 ```java
 package com.coremedia.caas.schema.datafetcher.delegate;
 
-...
+//...
 
 public interface DataFetcherDelegateBean {
 
@@ -391,7 +345,7 @@ public interface DataFetcherDelegateBean {
 
 A metadata field returns internal schema information. Valid field names are:
 
-  * `__interfaces`: List of all the object's implemented interface types. Set `typeName` to `List:String`.
+  * `__interfaces`: List of all interface types implemented by the source object. Set `typeName` to `List:String`.
   * `__baseinterface`: The object's primary interface, e.g. `CMLinkable` for object type `CMLinkableImpl`. Set `typeName` to `String`.
 
 **Example**:
@@ -439,20 +393,18 @@ List types are defined by using the base scalar or interface/object type prefixe
 Limited type conversion is performed on scalar types using the default Spring type converters.
 
 
-## Path Expressions
+## Source and Fallback Expressions
 
-Source specifications for content and bean properties are evaluated as path expressions.
-
-  * `(name)`: Get property `name` from the UAPI content object.
-  * `[index]`: Get indexed property at position `index` from a list or array.
-  * `name`: Get value from bean getter `name`.
-  * `exp1`.`exp2`: Execute expression 2 on the value of expression 1.
+Unless otherwise noted SpEL is used for all for source and fallback expressions.
+See [*Spring Expression Language (SpEL)*](https://docs.spring.io/spring/docs/5.0.2.RELEASE/spring-framework-reference/core.html#expressions) for more details.
   
 Example fetching the view type name from a CMLinkable:
 
+```yaml
+sourceName: "getLink('viewtype')?.layout"
 ```
-(viewtype)[0].(layout)
-```
+
+If navigating through the object graph pay attention to the *Safe Navigation operator* to avoid `NullPointerException`s.
 
 ### this
 
@@ -461,14 +413,14 @@ The special path expression `this` refers to the current object. It's used e.g. 
 ```yaml
 - !Uri
   name: link
-  sourceName: this
+  sourceName: "this"
   typeName: String
 ```
 
 
 ## Directives
 
-The schema supports the two directives `if` and `filter` which are the same as the ones applied to the [queries](Queries).
+The schema supports the two directives `if` and `filter` which are the same as the ones applied to the [queries](Queries.md).
 Directives in the schema always take precedence over directives defined in the queries.
 
 **Example**:
@@ -482,5 +434,101 @@ Directives in the schema always take precedence over directives defined in the q
     - !Directive
       name: if
       arguments:
-        test: getLink('viewtype')?.getString('layout') == 'shoppable'
+        test: "getLink('viewtype')?.layout == 'shoppable'"
 ```
+
+
+## Content Models
+
+With the introduction of SpEL the specialized data fetchers for e.g. navigation and page grid access have been removed with with special model objects that are directly used
+in the SpEL expressions:
+
+```yaml
+- !CustomField
+  name: children
+  sourceName: "$navigation().children"
+  targetType: List:CMLinkable
+  dataFetcher: ContentProperty
+- !CustomField
+  name: grid
+  sourceName: "$pageGrid('placement')"
+  targetType: PageGrid
+  dataFetcher: ContentProperty
+```
+
+A model accessor looks like a regular method call with the method name prefixed with `$`.
+The following models are provided out of the box:
+
+### Navigation
+
+```
+$navigation()
+```
+
+Provides access to navigation related properties. Uses `TreeRelation` and `ContextStrategy` implementations from *Blueprint Base*.
+
+Available methods on the returned model are:
+
+* **isHidden**: Hidden in navigation flag from the *Blueprint* model.
+* **isHiddenInSitemap**: Hidden in navigation and sitemap flag from the *Blueprint* model.
+* **getContext**: Navigational context.
+* **getChildren**: Navigational children.
+* **getPathToRoot**: Path to root page. 
+
+
+### PageGrid
+
+```
+$pageGrid('<placement property name>')
+```
+
+Provides access to a page grid and it's placement.
+
+Available methods on the returned model are:
+
+* **getCssClassName**: The class name store with the grid.
+* **getPlacements**: The list of placement models.
+
+Placement models implement the following methods:
+
+* **getName**: The placement's name.
+* **getViewtype**: The placement's viewtype.
+* **getItems**: The items stored in the placement.
+
+
+### Settings
+
+```
+$settings()
+```
+
+Provides access to the `SettingsService`.
+
+Available methods on the returned model are:
+
+* **get(String propertyPath)**: Retrieves a setting with the given path.
+* **get(String propertyPath, Object defaultValue)**: Retrieves a setting with the given path. Returns the default value if retrieved value is *null*.
+
+The path segments in the given property path must be separated by `/`. A leading `/` is optional.
+
+*Example*:
+```
+$settings().get('callToActionDisabled', false)
+```
+
+
+### Extended Link List
+
+```
+$extendedLinks('<extended linklist property name>', '<legacy linklist property name>')
+```
+
+Provides access to the link target(s) of an extended link list or the legacy link list if the new property has not been written to yet. 
+
+Available methods on the returned model are:
+
+* **target**: The singleton or first valid target of the link list.
+* **targets**: All valid target of the link list.
+
+This model is typically only required if you need to access properties from the target objects and not the link list itself.
+See the `CMTeaserImpl` type from the *Sample Schema*.

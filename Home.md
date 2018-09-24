@@ -9,21 +9,23 @@ CoreMedia CaaS is the framework which allows you to access your CoreMedia conten
 ## Steps
 
 ### Step 1: Create processing definitions
-[*Processing Definitions*](Processing-Definitions) configure the response for specific types of content.
+[*Processing Definitions*](Processing-Definitions.md) configure the response for specific types of content.
 
-The first step in making a Processing Definition is to define a *schema*, which is a map from the content properties in the repository scheme to the attributes that you would like to extract.
-These can be defined statically following the [*Schema Definition*](Schema-Definition) or can be generated automatically using the [*Schema Generator*](Schema-Generator). 
+The first step in making a Processing Definition is to create a [*GraphQL Schema*](Schema-Definition.md), which defines a mapping from the content properties in the repository scheme to the attributes
+that you would like to expose. These attributes can be as simple as pass through properties from the document types, properties with fallback logic or arbitrarily computed attributes.    
+The schema can be defined statically following the [*Schema Definition*](Schema-Definition.md) or can be generated mostly automatically using the [*Schema Generator*](Schema-Generator.md). 
 
-Then you define a set of [*GraphQL Queries*](Queries) which will be matched against the *schema*. These queries are executed on the server side and define the transformation from
-content objects to JSON response.
+Then you define a set of [*GraphQL Queries*](Queries.md) which will be matched against the *schema*. The queries are executed on the server side and define the selection of attributes from
+the schema to include in the JSON response.
 
-There are two types of content properties which require special attention: links and richtext. 
+There are two types of content properties which require special attention: links and richtext:
 
-Generating links is always tied to the client applications and use cases so there is only a simple sample implementation of a link builder. See [*Link Building*](Link-Building) for implementing
+* Generating links is always tied to the client applications and use cases so there is only a simple sample implementation of a link builder. See [*Link Building*](Link-Building.md) for implementing
 custom link builders and adding them to a *Processing Definition*.
+* Richtext in CoreMedia has a complicated structure and the richtext markup must be transformed to plain string form in order to be delivered as usable JSON. 
+A generic [*Richtext Transformation API*](Richtext.md) has been defined for this which can be extended as needed. 
 
-Richtext in CoreMedia has a complicated structure and the richtext markup must be transformed to plain string form in order to be delivered as usable JSON. 
-A generic [*Richtext Transformation API*](Richtext) has been defined for this which may be used or extended as needed. 
+The workspace contains a sample module `headless-pd/headless-pd-sample` which can be used out of the box with the [*React Example Workspace*](https://github.com/CoreMedia/coremedia-headless-client-react).
 
 
 ### Step 2: Configure your site for use with the headless server
@@ -52,7 +54,7 @@ A generic [*Richtext Transformation API*](Richtext) has been defined for this wh
    
       ![site configuration](images/site_settings_definitions.png "Register Processing-Definitions")
 
-      See [*Processing-Definitions*](Processing-Definitions).
+      See [*Processing-Definitions*](Processing-Definitions.md).
 
    4. (Optional) Register alias names for special content.
      
@@ -64,7 +66,7 @@ A generic [*Richtext Transformation API*](Richtext) has been defined for this wh
 ### Step 3: Start the headless server
 
 Once your processing definitions have been created and added to Maven build or CoreMedia repository, you can build the server and start it, either by Spring Boot or as a Tomcat webapp. 
-See the headless server [*README*](../blob/master/README.md) for details. 
+See the headless server [*README*](https://github.com/CoreMedia/coremedia-headless-server/blob/master/README.md) for details. 
 
 
 ### Step 4: Write the client 
