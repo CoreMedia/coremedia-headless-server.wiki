@@ -52,6 +52,8 @@ Applies the GraphQL query with the name `queryName` and view `viewName` to the r
 
 ```
 /caas/v1/{tenantId}/sites/{siteId}/media/{mediaId}/{propertyName}
+
+/caas/v1/{tenantId}/sites/{siteId}/media/{mediaId}/{propertyName}/{mediaHash}
 ```
 
 **Path parameters:**
@@ -62,7 +64,9 @@ Applies the GraphQL query with the name `queryName` and view `viewName` to the r
 | siteId       | String  | Identifies a specific site from the set of tenant sites | The ID property of the site document. |
 | mediaId      | Integer | Numerical ID if the CoreMedia content |  |
 | propertyName | String  | Blob property name |  |
+| mediaHash    | String  | Optional computed hash for the media object | The hash can be added if it is required to cache the binary data externally, e.g. via CDN, and to apply *very long* cache times. The hashes change if the content or transformation rules change. |
 
+Media hashes are enabled by setting the configuration property `caas.binary-uri-hashes-enabled` to `true`.
 
 **Optional query parameters for type CMPicture:**
 
