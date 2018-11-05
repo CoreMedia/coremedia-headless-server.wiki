@@ -102,9 +102,9 @@ customFields:
     dataFetcher: ContentProperty
 ```
 
-See [*Schema Definition*](Schema-Definition.md) for additional information on fields.
+See [*Schema Definition*](Schema-Definition) for additional information on fields.
 
 
 ### Static files
 
-The files are added as is to the generated schema files. See [*Schema Definition*](Schema-Definition.md) for the required syntax.
+The files are added as is to the generated schema files. See [*Schema Definition*](Schema-Definition) for the required syntax.

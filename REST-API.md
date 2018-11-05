@@ -4,7 +4,7 @@ The server application provies a simple REST like API for accessing CoreMedia co
 The API can be tested by using the builtin *Swagger UI* at the following URL:
 
 ```
-http://<app-host>:<app-port>/swagger-ui.thml
+http://<app-host>:<app-port>/swagger-ui.html
 ```
 
 
@@ -24,7 +24,7 @@ http://<app-host>:<app-port>/swagger-ui.thml
 | siteId   | String | Identifies a specific site from the set of tenant sites  | The ID property of the site document. |
 | viewName | String | Optional view name of a GraphQL query                    | Defaults to `default` if not provided. |
 
-Applies the GraphQL query with the fixed name `sites` and view matching the given parameter `viewName` to the resolved site document. See [Queries](Queries.md) comment header for defining a queries name and view.
+Applies the GraphQL query with the fixed name `sites` and view matching the given parameter `viewName` to the resolved site document. See [Queries](Queries) comment header for defining a queries name and view.
 
 
 ## Accessing Content
@@ -45,7 +45,7 @@ Applies the GraphQL query with the fixed name `sites` and view matching the give
 | targetId  | Integer/String | Numerical ID or alias name of the CoreMedia content      | Alias names can be defined by assigning a struct with link properties named `caas.mappings` to the queried site (either as local or linked setting). A link property's key defines the alias name. |
 | viewName  | String         | Optional view name of a GraphQL query                    | Defaults to `default` if not provided. |
 
-Applies the GraphQL query with the name `queryName` and view `viewName` to the resolved content object. See [Queries](Queries.md) comment header for defining a queries name and view.
+Applies the GraphQL query with the name `queryName` and view `viewName` to the resolved content object. See [Queries](Queries) comment header for defining a queries name and view.
 
 
 ## Accessing Media Properties

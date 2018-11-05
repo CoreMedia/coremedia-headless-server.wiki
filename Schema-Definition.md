@@ -2,7 +2,7 @@
 
 The GraphQL schemas used by CaaS are created from YAML definition files.
 Each file describes a GraphQL interface or object type with its inheritance and fields.
-It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema-Generator.md)).
+It is best practice to define an interface and object type for each used CoreMedia content type and only define fields within the interface type (this is automatically done when using the [*Schema Generator*](Schema-Generator)).
  
 
 ## Interface Types
@@ -162,7 +162,7 @@ The GraphQL object type of a blob is fixed and contains the following attributes
   * **`name`**: The field's name.
   * **`sourceName`**: SpEL expression for retrieving the value from the source object.
   * **`fallbackSources`**: Optional list of SpEL expressions which are evaluated if the original source expression yields *null* or an *empty* result.
-  * **`typeName`**: Must be set to `String` or `RichtextTree` (see [*Richtext*](Richtext.md)). 
+  * **`typeName`**: Must be set to `String` or `RichtextTree` (see [*Richtext*](Richtext)). 
   * **`nonNull`**: Optional constraint for the returned value.
   * **`directives`**: Optional list of directives to apply.
 
@@ -175,7 +175,7 @@ The GraphQL object type of a blob is fixed and contains the following attributes
   typeName: String
 ```
 
-See [Richtext](Richtext.md) for processing CoreMedia richtext properties. 
+See [Richtext](Richtext) for processing CoreMedia richtext properties. 
 
 
 ### Link
@@ -420,7 +420,7 @@ The special path expression `this` refers to the current object. It's used e.g. 
 
 ## Directives
 
-The schema supports the two directives `if` and `filter` which are the same as the ones applied to the [queries](Queries.md).
+The schema supports the two directives `if` and `filter` which are the same as the ones applied to the [queries](Queries).
 Directives in the schema always take precedence over directives defined in the queries.
 
 **Example**:
